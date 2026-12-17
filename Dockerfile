@@ -24,7 +24,7 @@ RUN npm run build
 # Alpine を上げるときは nginx_version / supervisor_version も一緒に見直す
 # PHP はパッチ版まで固定する。8.5 までの指定だとビルドした時点の最新が入り、どの版で動いているかがイメージごとに変わる。
 # PHP のセキュリティリリースが出たら、この下と final ステージのタグを同じ版に上げる
-FROM php:8.5.13-fpm-alpine3.24 AS vendor
+FROM php:8.5.14-fpm-alpine3.24 AS vendor
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /src
 COPY OngekiScoreLog/composer.json OngekiScoreLog/composer.lock ./
@@ -39,7 +39,7 @@ RUN composer dump-autoload --no-dev --optimize --no-scripts \
 # ---------------------------------------------------------------------------
 # 3. 実行イメージ: nginx + php-fpm + queue worker + scheduler を非 root で動かす
 # ---------------------------------------------------------------------------
-FROM php:8.5.13-fpm-alpine3.24 AS final
+FROM php:8.5.14-fpm-alpine3.24 AS final
 LABEL maintainer="slime-hatena <Slime-hatena@aki-memo.net>"
 ARG application_version=""
 ARG commit_hash=""
